@@ -1,15 +1,19 @@
-# Node.js dependencies
+# Dependencies
 node_modules/
 
-# Local environment settings
+# Environment variables
 .env
-.env.*
-!.env.example
+.env.local
+.env.development
+.env.production
 
-# Logs and test coverage
-*.log
-coverage/
+# IDE
+.vscode/
+.idea/
 
-# OS metadata
+# OS
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log
