@@ -1,23 +1,31 @@
 {
-  "name": "issuetrackerproject",
+  "name": "issues",
   "version": "1.0.0",
-  "description": "��#\u0000 \u0000I\u0000s\u0000s\u0000u\u0000e\u0000T\u0000r\u0000a\u0000c\u0000k\u0000e\u0000r\u0000\r\u0000 \u0000",
-  "homepage": "https://github.com/0splei/IssueTracker#readme",
-  "bugs": {
-    "url": "https://github.com/0splei/IssueTracker/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/0splei/IssueTracker.git"
-  },
-  "type": "module",
+  "description": "MCP Server Issue Tracker - A simple GitHub-style issue tracker",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm run preview",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test"
   },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "1.16",
-    "openmeteo": "^1.2.3",
-    "zod": "^3.25.76"
+  "keywords": [
+    "issue-tracker",
+    "mcp-server",
+    "react",
+    "fastify"
+  ],
+  "author": "Brian Holt",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "concurrently": "^9.2.0"
   }
 }
