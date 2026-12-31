@@ -1,0 +1,22 @@
+{
+  "name": "issuetrackerproject",
+  "version": "1.0.0",
+  "description": "��#\u0000 \u0000I\u0000s\u0000s\u0000u\u0000e\u0000T\u0000r\u0000a\u0000c\u0000k\u0000e\u0000r\u0000\r\u0000 \u0000",
+  "homepage": "https://github.com/0splei/IssueTracker#readme",
+  "bugs": {
+    "url": "https://github.com/0splei/IssueTracker/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0splei/IssueTracker.git"
+  },
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.16",
+    "zod": "^3.25.76"
+  }
+}
