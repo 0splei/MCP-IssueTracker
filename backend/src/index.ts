@@ -1,3 +1,4 @@
+import { pathToFileURL } from "node:url";
 import Fastify, { FastifyInstance } from "fastify";
 import cors from "@fastify/cors";
 import { auth } from "./auth.js";
@@ -298,7 +299,7 @@ export async function buildApp(
 }
 
 // Start the server if this file is run directly
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const app = await buildApp();
     await app.listen({ port: 3000, host: "0.0.0.0" });

@@ -4,6 +4,10 @@
   "description": "Backend API for MCP Server Issue Tracker",
   "main": "src/index.js",
   "type": "module",
+  "allowScripts": {
+    "better-sqlite3": true,
+    "sqlite3": true
+  },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",

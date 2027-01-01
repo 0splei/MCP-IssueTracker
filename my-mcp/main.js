@@ -3,6 +3,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import sqlite3 from "sqlite3";
 import path from "path";
 import { fileURLToPath } from "url";
+import apiBasedTools from "./api-based-tools.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,6 +13,8 @@ const server = new McpServer({
   name: "issues-server",
   version: "1.0.0",
 });
+
+apiBasedTools(server);
 
 // Register the database schema resource
 server.registerResource(
@@ -34,7 +37,7 @@ server.registerResource(
           db.close();
           if (err) reject(err);
           else resolve(rows.map((row) => row.sql + ";").join("\n"));
-        }
+        },
       );
     });
 
@@ -47,7 +50,7 @@ server.registerResource(
         },
       ],
     };
-  }
+  },
 );
 
 // Start receiving messages on stdin and sending messages on stdout
